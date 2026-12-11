@@ -1,11 +1,11 @@
-package redactedrice.gbcframework.addressing;
+package redactedrice.gbc.framework.addressing;
 
 
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 
-import redactedrice.gbcframework.utils.RomUtils;
+import redactedrice.gbc.framework.utils.RomUtils;
 
 public class AddressRange {
     int start;

@@ -1,4 +1,4 @@
-package redactedrice.gbcframework.addressing;
+package redactedrice.gbc.framework.addressing;
 
 
 public class BankRange {

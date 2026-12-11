@@ -1,8 +1,8 @@
-package redactedrice.gbcframework.addressing;
+package redactedrice.gbc.framework.addressing;
 
 
-import redactedrice.gbcframework.RomConstants;
-import redactedrice.gbcframework.utils.RomUtils;
+import redactedrice.gbc.framework.RomConstants;
+import redactedrice.gbc.framework.utils.RomUtils;
 
 public class BankAddress {
     public static final byte UNASSIGNED_BANK = -1;

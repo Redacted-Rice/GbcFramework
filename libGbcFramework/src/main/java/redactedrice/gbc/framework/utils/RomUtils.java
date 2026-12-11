@@ -1,8 +1,8 @@
-package redactedrice.gbcframework.utils;
+package redactedrice.gbc.framework.utils;
 
 
-import redactedrice.gbcframework.RomConstants;
-import redactedrice.gbcframework.addressing.BankAddress;
+import redactedrice.gbc.framework.RomConstants;
+import redactedrice.gbc.framework.addressing.BankAddress;
 
 public final class RomUtils {
     private RomUtils() {}

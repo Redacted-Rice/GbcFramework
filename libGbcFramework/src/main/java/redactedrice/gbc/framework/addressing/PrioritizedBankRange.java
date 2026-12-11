@@ -1,9 +1,9 @@
-package redactedrice.gbcframework.addressing;
+package redactedrice.gbc.framework.addressing;
 
 
 import java.util.Comparator;
 
-import redactedrice.gbcframework.utils.ByteUtils;
+import redactedrice.gbc.framework.utils.ByteUtils;
 
 public class PrioritizedBankRange extends BankRange {
     public static final Comparator<PrioritizedBankRange> BASIC_SORTER = new BasicSorter();

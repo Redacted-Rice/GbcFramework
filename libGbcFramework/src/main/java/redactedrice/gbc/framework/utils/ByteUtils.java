@@ -1,4 +1,4 @@
-package redactedrice.gbcframework.utils;
+package redactedrice.gbc.framework.utils;
 
 
 import java.util.List;
