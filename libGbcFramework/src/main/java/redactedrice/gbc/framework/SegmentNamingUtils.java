@@ -1,4 +1,4 @@
-package redactedrice.gbcframework;
+package redactedrice.gbc.framework;
 
 
 import java.util.Map;

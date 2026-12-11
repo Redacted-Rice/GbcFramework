@@ -1,10 +1,10 @@
-package redactedrice.gbcframework;
+package redactedrice.gbc.framework;
 
 
 import java.io.IOException;
 import java.util.List;
 
-import redactedrice.gbcframework.addressing.AddressRange;
+import redactedrice.gbc.framework.addressing.AddressRange;
 
 public abstract interface QueuedWriter {
     public abstract void append(byte... bytes) throws IOException;

@@ -1,4 +1,4 @@
-package redactedrice.gbcframework.addressing;
+package redactedrice.gbc.framework.addressing;
 
 
 import java.util.TreeMap;

@@ -1,12 +1,12 @@
-package redactedrice.gbcframework;
+package redactedrice.gbc.framework;
 
 
 import java.io.IOException;
 import java.util.Set;
 
-import redactedrice.gbcframework.addressing.AddressRange;
-import redactedrice.gbcframework.addressing.AssignedAddresses;
-import redactedrice.gbcframework.addressing.BankAddress;
+import redactedrice.gbc.framework.addressing.AddressRange;
+import redactedrice.gbc.framework.addressing.AssignedAddresses;
+import redactedrice.gbc.framework.addressing.BankAddress;
 
 public interface SegmentedByteBlock {
     public String getId();
