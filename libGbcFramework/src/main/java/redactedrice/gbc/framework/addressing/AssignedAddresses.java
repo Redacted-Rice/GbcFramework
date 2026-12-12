@@ -1,9 +1,8 @@
 package redactedrice.gbc.framework.addressing;
 
-
-import java.util.TreeMap;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.TreeMap;
 
 public class AssignedAddresses {
     private TreeMap<String, BankAddress> addresses;

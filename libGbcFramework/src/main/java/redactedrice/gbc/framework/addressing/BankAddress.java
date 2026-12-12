@@ -1,6 +1,5 @@
 package redactedrice.gbc.framework.addressing;
 
-
 import redactedrice.gbc.framework.RomConstants;
 import redactedrice.gbc.framework.utils.RomUtils;
 
@@ -13,11 +12,15 @@ public class BankAddress {
     public static final BankAddress ZERO = new BankAddress((byte) 0, (short) 0);
 
     public enum BankAddressLimitType {
-        IN_VALID_RANGES, WITHIN_BANK, WITHIN_BANK_OR_START_OF_NEXT
+        IN_VALID_RANGES,
+        WITHIN_BANK,
+        WITHIN_BANK_OR_START_OF_NEXT
     }
 
     public enum BankAddressToUseType {
-        BANK_AND_BANK_IN_ADDRESS, BANK_ONLY, ADDRESS_IN_BANK_ONLY
+        BANK_AND_BANK_IN_ADDRESS,
+        BANK_ONLY,
+        ADDRESS_IN_BANK_ONLY
     }
 
     private byte bank;
@@ -109,15 +112,15 @@ public class BankAddress {
     public BankAddress newAbsoluteDifferenceBetween(BankAddress toGetRelativeOf,
             BankAddressToUseType whatToDiff) {
         switch (whatToDiff) {
-        case BANK_ONLY:
-            return new BankAddress((byte) Math.abs(bank - toGetRelativeOf.bank), (short) 0);
-        case ADDRESS_IN_BANK_ONLY:
-            return new BankAddress((byte) 0,
-                    (short) Math.abs(addressInBank - toGetRelativeOf.addressInBank));
-        default: // Default to all
-        case BANK_AND_BANK_IN_ADDRESS:
-            return new BankAddress(Math.abs(
-                    getDifference(toGetRelativeOf, BankAddressToUseType.BANK_AND_BANK_IN_ADDRESS)));
+            case BANK_ONLY :
+                return new BankAddress((byte) Math.abs(bank - toGetRelativeOf.bank), (short) 0);
+            case ADDRESS_IN_BANK_ONLY :
+                return new BankAddress((byte) 0,
+                        (short) Math.abs(addressInBank - toGetRelativeOf.addressInBank));
+            default : // Default to all
+            case BANK_AND_BANK_IN_ADDRESS :
+                return new BankAddress(Math.abs(
+                        getDifference(toGetRelativeOf, BankAddressToUseType.BANK_AND_BANK_IN_ADDRESS)));
         }
     }
 
@@ -129,23 +132,23 @@ public class BankAddress {
         byte newBank = bank;
         short newAddress = (short) (addressInBank + offset);
         switch (limit) {
-        case WITHIN_BANK:
-        case WITHIN_BANK_OR_START_OF_NEXT:
-            if (!isAddressInBankInRange(bank, newAddress, limit)) {
-                return false;
-            }
-            break;
-        default: // Default to IN_VALID_RANGES
-        case IN_VALID_RANGES:
-            while (!isAddressInBankInRange(bank, newAddress, BankAddressLimitType.WITHIN_BANK)) {
-                newBank++;
-                newAddress -= RomConstants.BANK_SIZE;
-            }
+            case WITHIN_BANK :
+            case WITHIN_BANK_OR_START_OF_NEXT :
+                if (!isAddressInBankInRange(bank, newAddress, limit)) {
+                    return false;
+                }
+                break;
+            default : // Default to IN_VALID_RANGES
+            case IN_VALID_RANGES :
+                while (!isAddressInBankInRange(bank, newAddress, BankAddressLimitType.WITHIN_BANK)) {
+                    newBank++;
+                    newAddress -= RomConstants.BANK_SIZE;
+                }
 
-            if (!isBankInRange(newBank)) {
-                return false;
-            }
-            break;
+                if (!isBankInRange(newBank)) {
+                    return false;
+                }
+                break;
         }
 
         // Set the variables
@@ -168,17 +171,17 @@ public class BankAddress {
         int bankSum = bank;
         int addressSum = addressInBank;
         switch (whatToAdd) {
-        case BANK_ONLY:
-            bankSum += toAdd.bank;
-            break;
-        case ADDRESS_IN_BANK_ONLY:
-            addressSum += toAdd.addressInBank;
-            break;
-        case BANK_AND_BANK_IN_ADDRESS:
-        default: // Default to everything
-            bankSum += toAdd.bank;
-            addressSum += toAdd.addressInBank;
-            break;
+            case BANK_ONLY :
+                bankSum += toAdd.bank;
+                break;
+            case ADDRESS_IN_BANK_ONLY :
+                addressSum += toAdd.addressInBank;
+                break;
+            case BANK_AND_BANK_IN_ADDRESS :
+            default : // Default to everything
+                bankSum += toAdd.bank;
+                addressSum += toAdd.addressInBank;
+                break;
         }
 
         // Check the address
@@ -187,16 +190,16 @@ public class BankAddress {
         // Now check bank if address is valid
         if (valid) {
             switch (limit) {
-            default: // Default to IN_VALID_RANGES
-            case IN_VALID_RANGES:
-                valid = isBankInRange(bankSum);
-                break;
-            case WITHIN_BANK_OR_START_OF_NEXT:
-                valid = bankSum == bank || (bankSum - 1 == bank && addressSum == 0);
-                break;
-            case WITHIN_BANK:
-                valid = bankSum == bank;
-                break;
+                default : // Default to IN_VALID_RANGES
+                case IN_VALID_RANGES :
+                    valid = isBankInRange(bankSum);
+                    break;
+                case WITHIN_BANK_OR_START_OF_NEXT :
+                    valid = bankSum == bank || (bankSum - 1 == bank && addressSum == 0);
+                    break;
+                case WITHIN_BANK :
+                    valid = bankSum == bank;
+                    break;
             }
         }
 
@@ -239,20 +242,20 @@ public class BankAddress {
     private static boolean isAddressInBankInRange(int bankToCheck, int addrToCheck,
             BankAddressLimitType type) {
         switch (type) {
-        default:
-        case IN_VALID_RANGES:
-            while (!isAddressInBankInRange(bankToCheck, addrToCheck,
-                    BankAddressLimitType.WITHIN_BANK)) {
-                bankToCheck++;
-                addrToCheck -= RomConstants.BANK_SIZE;
-            }
-            return isBankInRange(bankToCheck);
-        case WITHIN_BANK:
-        case WITHIN_BANK_OR_START_OF_NEXT:
-            return (addrToCheck == UNASSIGNED_ADDRESS
-                    || addrToCheck >= 0 && (addrToCheck < RomConstants.BANK_SIZE
-                            || (type == BankAddressLimitType.WITHIN_BANK_OR_START_OF_NEXT
-                                    && addrToCheck == RomConstants.BANK_SIZE)));
+            default :
+            case IN_VALID_RANGES :
+                while (!isAddressInBankInRange(bankToCheck, addrToCheck,
+                        BankAddressLimitType.WITHIN_BANK)) {
+                    bankToCheck++;
+                    addrToCheck -= RomConstants.BANK_SIZE;
+                }
+                return isBankInRange(bankToCheck);
+            case WITHIN_BANK :
+            case WITHIN_BANK_OR_START_OF_NEXT :
+                return (addrToCheck == UNASSIGNED_ADDRESS
+                        || addrToCheck >= 0 && (addrToCheck < RomConstants.BANK_SIZE
+                                || (type == BankAddressLimitType.WITHIN_BANK_OR_START_OF_NEXT
+                                        && addrToCheck == RomConstants.BANK_SIZE)));
         }
     }
 
@@ -295,14 +298,14 @@ public class BankAddress {
 
     public int getDifference(BankAddress other, BankAddressToUseType whatToDiff) {
         switch (whatToDiff) {
-        default: // Default to all
-        case BANK_AND_BANK_IN_ADDRESS:
-            return (other.bank - bank) * RomConstants.BANK_SIZE + other.addressInBank
-                    - addressInBank;
-        case BANK_ONLY:
-            return (other.bank - bank) * RomConstants.BANK_SIZE;
-        case ADDRESS_IN_BANK_ONLY:
-            return other.addressInBank - addressInBank;
+            default : // Default to all
+            case BANK_AND_BANK_IN_ADDRESS :
+                return (other.bank - bank) * RomConstants.BANK_SIZE + other.addressInBank
+                        - addressInBank;
+            case BANK_ONLY :
+                return (other.bank - bank) * RomConstants.BANK_SIZE;
+            case ADDRESS_IN_BANK_ONLY :
+                return other.addressInBank - addressInBank;
         }
     }
 
@@ -315,19 +318,19 @@ public class BankAddress {
         int otherGlobalAddress = 0;
 
         switch (whatToDiff) {
-        default: // Default to both
-        case BANK_AND_BANK_IN_ADDRESS:
-            globalAddress = RomUtils.convertToGlobalAddress(bank, addressInBank);
-            otherGlobalAddress = RomUtils.convertToGlobalAddress(other.bank, other.addressInBank);
-            break;
-        case BANK_ONLY:
-            globalAddress = RomUtils.convertToGlobalAddress(bank, (short) 0);
-            otherGlobalAddress = RomUtils.convertToGlobalAddress(other.bank, (short) 0);
-            break;
-        case ADDRESS_IN_BANK_ONLY:
-            globalAddress = addressInBank;
-            otherGlobalAddress = other.addressInBank;
-            break;
+            default : // Default to both
+            case BANK_AND_BANK_IN_ADDRESS :
+                globalAddress = RomUtils.convertToGlobalAddress(bank, addressInBank);
+                otherGlobalAddress = RomUtils.convertToGlobalAddress(other.bank, other.addressInBank);
+                break;
+            case BANK_ONLY :
+                globalAddress = RomUtils.convertToGlobalAddress(bank, (short) 0);
+                otherGlobalAddress = RomUtils.convertToGlobalAddress(other.bank, (short) 0);
+                break;
+            case ADDRESS_IN_BANK_ONLY :
+                globalAddress = addressInBank;
+                otherGlobalAddress = other.addressInBank;
+                break;
         }
 
         if (globalAddress > otherGlobalAddress) {
@@ -359,14 +362,14 @@ public class BankAddress {
         BankAddress ba = (BankAddress) o;
 
         switch (whatToCheck) {
-        default:
-        case BANK_AND_BANK_IN_ADDRESS:
-            return Byte.compare(bank, ba.bank) == 0
-                    && Short.compare(addressInBank, ba.addressInBank) == 0;
-        case BANK_ONLY:
-            return Byte.compare(bank, ba.bank) == 0;
-        case ADDRESS_IN_BANK_ONLY:
-            return Short.compare(addressInBank, ba.addressInBank) == 0;
+            default :
+            case BANK_AND_BANK_IN_ADDRESS :
+                return Byte.compare(bank, ba.bank) == 0
+                        && Short.compare(addressInBank, ba.addressInBank) == 0;
+            case BANK_ONLY :
+                return Byte.compare(bank, ba.bank) == 0;
+            case ADDRESS_IN_BANK_ONLY :
+                return Short.compare(addressInBank, ba.addressInBank) == 0;
         }
     }
 

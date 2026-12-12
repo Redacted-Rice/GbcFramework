@@ -1,11 +1,11 @@
 package redactedrice.gbc.framework;
 
-
 import java.util.Map;
 import java.util.Map.Entry;
 
 public final class SegmentNamingUtils {
-    private SegmentNamingUtils() {}
+    private SegmentNamingUtils() {
+    }
 
     static final String SUBSEGMENT_STARTLINE = ".";
     static final String PLACEHOLDER_MARKER = "#";

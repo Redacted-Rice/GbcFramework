@@ -1,6 +1,5 @@
 package redactedrice.gbc.framework.addressing;
 
-
 import java.util.Comparator;
 
 import redactedrice.gbc.framework.utils.ByteUtils;

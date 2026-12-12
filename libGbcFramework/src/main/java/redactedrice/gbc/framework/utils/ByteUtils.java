@@ -1,11 +1,11 @@
 package redactedrice.gbc.framework.utils;
 
-
 import java.util.List;
 import java.util.zip.CRC32;
 
 public final class ByteUtils {
-    private ByteUtils() {}
+    private ByteUtils() {
+    }
 
     public static final int MAX_BYTE_VALUE = 0xff;
     public static final int MIN_BYTE_VALUE = 0x00;
