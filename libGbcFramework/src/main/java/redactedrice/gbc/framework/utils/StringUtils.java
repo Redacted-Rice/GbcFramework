@@ -1,6 +1,5 @@
 package redactedrice.gbc.framework.utils;
 
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -9,7 +8,8 @@ import java.util.regex.Pattern;
 public class StringUtils {
     public static final String BLOCK_BREAK = "" + (char) 0x0C;
 
-    private StringUtils() {}
+    private StringUtils() {
+    }
 
     public static boolean contains(List<String> strings, String regex) {
         for (String string : strings) {

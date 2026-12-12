@@ -1,6 +1,5 @@
 package redactedrice.gbc.framework;
 
-
 import java.io.IOException;
 import java.util.List;
 

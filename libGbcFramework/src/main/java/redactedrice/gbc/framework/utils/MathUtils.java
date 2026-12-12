@@ -1,10 +1,10 @@
 package redactedrice.gbc.framework.utils;
 
-
 import java.util.Arrays;
 
 public final class MathUtils {
-    private MathUtils() {}
+    private MathUtils() {
+    }
 
     public static int[] convertToIntPercentages(double[] percentages) {
         return convertPercentageToIntValues(percentages, 100);

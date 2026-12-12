@@ -1,11 +1,11 @@
 package redactedrice.gbc.framework.utils;
 
-
 import redactedrice.gbc.framework.RomConstants;
 import redactedrice.gbc.framework.addressing.BankAddress;
 
 public final class RomUtils {
-    private RomUtils() {}
+    private RomUtils() {
+    }
 
     public static byte determineBank(int address) {
         return (byte) (address / RomConstants.BANK_SIZE);
@@ -40,7 +40,7 @@ public final class RomUtils {
     }
 
     public static int[] getBankBounds(byte bank) {
-        return new int[] { bank * RomConstants.BANK_SIZE, (bank + 1) * RomConstants.BANK_SIZE - 1
+        return new int[]{bank * RomConstants.BANK_SIZE, (bank + 1) * RomConstants.BANK_SIZE - 1
         };
     }
 

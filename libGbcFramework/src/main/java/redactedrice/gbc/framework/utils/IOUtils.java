@@ -1,6 +1,5 @@
 package redactedrice.gbc.framework.utils;
 
-
 import java.awt.Component;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -20,7 +19,8 @@ public class IOUtils {
     public static final String NEWLINE = System.getProperty("line.separator");
     public static final String FILE_SEPARATOR = System.getProperty("file.separator");
 
-    private IOUtils() {}
+    private IOUtils() {
+    }
 
     public static void showScrollingMessageDialog(Component parentComponent, String message,
             String title, int messageType) {

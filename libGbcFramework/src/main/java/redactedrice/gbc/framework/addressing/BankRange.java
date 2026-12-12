@@ -1,6 +1,5 @@
 package redactedrice.gbc.framework.addressing;
 
-
 public class BankRange {
     byte start;
     byte stopExclusive;
