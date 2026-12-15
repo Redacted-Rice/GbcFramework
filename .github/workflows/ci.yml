@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  format:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -24,4 +24,47 @@ jobs:
           cache: gradle
 
       - name: Gradle formatCheck
-        run: bash .github/scripts/gradle-with-maven-retry.sh formatCheck
+        id: format_check
+        continue-on-error: true
+        run: |
+          set +e
+          start=$(date +%s)
+          bash .github/scripts/gradle-with-maven-retry.sh formatCheck
+          exit_code=$?
+          echo "duration_seconds=$(( $(date +%s) - start ))" >> "$GITHUB_OUTPUT"
+          exit "$exit_code"
+
+      - name: Gradle verifyLib
+        id: verify_lib
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: |
+          set +e
+          start=$(date +%s)
+          bash .github/scripts/gradle-with-maven-retry.sh verifyLib
+          exit_code=$?
+          echo "duration_seconds=$(( $(date +%s) - start ))" >> "$GITHUB_OUTPUT"
+          exit "$exit_code"
+
+      - name: Summarize verify
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          {
+            echo "## CI verify"
+            echo ""
+            echo "| Step | Outcome | Duration |"
+            echo "|------|---------|----------|"
+            echo "| \`formatCheck\` | ${{ steps.format_check.outcome }} | ${{ steps.format_check.outputs.duration_seconds }}s |"
+            echo "| \`verifyLib\` | ${{ steps.verify_lib.outcome }} | ${{ steps.verify_lib.outputs.duration_seconds }}s |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          failed=0
+          if [ "${{ steps.format_check.outcome }}" != "success" ]; then
+            echo "::error::formatCheck failed"
+            failed=1
+          fi
+          if [ "${{ steps.verify_lib.outcome }}" != "success" ]; then
+            echo "::error::verifyLib failed"
+            failed=1
+          fi
+          exit "${failed}"
