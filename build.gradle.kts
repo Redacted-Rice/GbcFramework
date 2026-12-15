@@ -47,3 +47,9 @@ tasks.register("formatCheck") {
     description = "Fails if Java or Kotlin Gradle scripts are not formatted"
     dependsOn("spotlessCheck")
 }
+
+tasks.register("verifyLib") {
+    group = "verification"
+    description = "Compiles and assembles libGbcFramework"
+    dependsOn(":libGbcFramework:build")
+}
