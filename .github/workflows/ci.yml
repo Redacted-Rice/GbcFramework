@@ -23,28 +23,60 @@ jobs:
           java-version: '20'
           cache: gradle
 
-      - name: Gradle formatCheck
-        id: format_check
-        continue-on-error: true
+      # One Gradle process for the whole job to reduce chances of Maven rate limits
+      - name: Gradle ci
+        id: gradle_verify
         run: |
-          set +e
+          set -euo pipefail
+          log="${RUNNER_TEMP}/gradle-ci.log"
           start=$(date +%s)
-          bash .github/scripts/gradle-with-maven-retry.sh formatCheck
-          exit_code=$?
+          set +e
+          bash .github/scripts/gradle-with-maven-retry.sh ci --continue 2>&1 | tee "$log"
+          gradle_exit=$?
+          set -e
           echo "duration_seconds=$(( $(date +%s) - start ))" >> "$GITHUB_OUTPUT"
-          exit "$exit_code"
 
-      - name: Gradle verifyLib
+          format_failed=false
+          verify_failed=false
+          if grep -qE '> Task :(formatCheck|spotlessCheck|spotlessJavaCheck|spotlessKotlinGradleCheck) FAILED' "$log"; then
+            format_failed=true
+          fi
+          if grep -qE '> Task :(verifyLib|libGbcFramework:[^ ]+) FAILED' "$log"; then
+            verify_failed=true
+          fi
+          if [ "$gradle_exit" -ne 0 ] && [ "$format_failed" = false ] && [ "$verify_failed" = false ]; then
+            format_failed=true
+            verify_failed=true
+          fi
+
+          if [ "$format_failed" = true ]; then
+            echo "format_outcome=failure" >> "$GITHUB_OUTPUT"
+          else
+            echo "format_outcome=success" >> "$GITHUB_OUTPUT"
+          fi
+          if [ "$verify_failed" = true ]; then
+            echo "verify_outcome=failure" >> "$GITHUB_OUTPUT"
+          else
+            echo "verify_outcome=success" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: formatCheck
+        id: format_check
+        if: ${{ !cancelled() }}
+        run: |
+          if [ "${{ steps.gradle_verify.outputs.format_outcome }}" != "success" ]; then
+            echo "::error::formatCheck failed"
+            exit 1
+          fi
+
+      - name: verifyLib
         id: verify_lib
         if: ${{ !cancelled() }}
-        continue-on-error: true
         run: |
-          set +e
-          start=$(date +%s)
-          bash .github/scripts/gradle-with-maven-retry.sh verifyLib
-          exit_code=$?
-          echo "duration_seconds=$(( $(date +%s) - start ))" >> "$GITHUB_OUTPUT"
-          exit "$exit_code"
+          if [ "${{ steps.gradle_verify.outputs.verify_outcome }}" != "success" ]; then
+            echo "::error::verifyLib failed"
+            exit 1
+          fi
 
       - name: Summarize verify
         if: ${{ !cancelled() }}
@@ -53,18 +85,18 @@ jobs:
           {
             echo "## CI verify"
             echo ""
+            echo "_Multiple steps using one gradle invocation_"
+            echo ""
             echo "| Step | Outcome | Duration |"
             echo "|------|---------|----------|"
-            echo "| \`formatCheck\` | ${{ steps.format_check.outcome }} | ${{ steps.format_check.outputs.duration_seconds }}s |"
-            echo "| \`verifyLib\` | ${{ steps.verify_lib.outcome }} | ${{ steps.verify_lib.outputs.duration_seconds }}s |"
+            echo "| \`formatCheck\` | ${{ steps.format_check.outcome }} | ${{ steps.gradle_verify.outputs.duration_seconds }}s |"
+            echo "| \`verifyLib\` | ${{ steps.verify_lib.outcome }} | ${{ steps.gradle_verify.outputs.duration_seconds }}s |"
           } >> "$GITHUB_STEP_SUMMARY"
           failed=0
           if [ "${{ steps.format_check.outcome }}" != "success" ]; then
-            echo "::error::formatCheck failed"
             failed=1
           fi
           if [ "${{ steps.verify_lib.outcome }}" != "success" ]; then
-            echo "::error::verifyLib failed"
             failed=1
           fi
           exit "${failed}"

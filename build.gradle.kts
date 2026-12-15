@@ -53,3 +53,9 @@ tasks.register("verifyLib") {
     description = "Compiles and assembles libGbcFramework"
     dependsOn(":libGbcFramework:build")
 }
+
+tasks.register("ci") {
+    group = "verification"
+    description = "CI entry point. Runs multiple checks in one Gradle invocation"
+    dependsOn("formatCheck", "verifyLib")
+}
