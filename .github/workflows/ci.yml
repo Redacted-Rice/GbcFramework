@@ -85,12 +85,12 @@ jobs:
           {
             echo "## CI verify"
             echo ""
-            echo "_Multiple steps using one gradle invocation_"
+            echo "Gradle \`ci\`: ${{ steps.gradle_verify.outputs.duration_seconds }}s"
             echo ""
-            echo "| Step | Outcome | Duration |"
-            echo "|------|---------|----------|"
-            echo "| \`formatCheck\` | ${{ steps.format_check.outcome }} | ${{ steps.gradle_verify.outputs.duration_seconds }}s |"
-            echo "| \`verifyLib\` | ${{ steps.verify_lib.outcome }} | ${{ steps.gradle_verify.outputs.duration_seconds }}s |"
+            echo "| Step | Outcome |"
+            echo "|------|---------|"
+            echo "| \`formatCheck\` | ${{ steps.format_check.outcome }} |"
+            echo "| \`verifyLib\` | ${{ steps.verify_lib.outcome }} |"
           } >> "$GITHUB_STEP_SUMMARY"
           failed=0
           if [ "${{ steps.format_check.outcome }}" != "success" ]; then
